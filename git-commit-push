@@ -35,7 +35,7 @@ echo && echo && echo
 
 if [[ $(git config --get remote.origin.url) == *"github"* ]]; then
   echo "Done: remote origin is on github.com"
-elif [[ $(git config --get remote.origin.url) == *"ilyin.tech"* ]]; then
+elif [[ $(git config --get remote.origin.url) == *"ilyin.tech"* ]] || [[ $(git config --get remote.origin.url) == *"10.59.0.165"* ]]; then
   echo "git repo is on t7 server"
 elif [[ -n "$(git config --get remote.origin.url)" ]]; then
   GIT_USER=$(git config --get remote.origin.url | awk -F/ '{ print $3 }' | awk -F@ ' { print $1 }')
@@ -45,7 +45,7 @@ elif [[ -n "$(git config --get remote.origin.url)" ]]; then
   GIT_PATH=${GIT_PREPATH:${#GIT_PORT}:$((${#GIT_PREPATH}-1))}
 
   ssh -p ${GIT_PORT} ${GIT_USER}@${GIT_HOST} 'bash -s' <<EOF
-  if [ -f "${GIT_PATH}/config" ] && [ -r "${GIT_PATH}/config" ] && [ -s "${GIT_PATH}/config" ]; then
+  if [ -r "${GIT_PATH}/config" ] && [ -s "${GIT_PATH}/config" ]; then
     CHECK_REMOTE_URL="\$(sed -n '/\[remote \"origin\"\]/,/url = / p' "${GIT_PATH}/config" 2>&1 | awk '/url = / { print  }')"
     echo "Sed REMOTE_URL: \$CHECK_REMOTE_URL"
     echo "Exit code: \$?"
