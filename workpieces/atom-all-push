@@ -1,2 +1,0 @@
-#!/usr/bin/env bash
-ssh atom-58-inet "bash -s" < remote_script/atom-git-push-all
