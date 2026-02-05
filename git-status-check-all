@@ -5,7 +5,11 @@ echo "Use: git-status-check-all <git-base-directory>"
 echo
 
 if [[ $# -gt 0 ]] && [[ -d ${1} ]]; then
-  GIT_BASE_DIR="${1}"
+  if [[ "${1}" == "./" ]]; then
+    GIT_BASE_DIR=$(pwd)
+  else
+    GIT_BASE_DIR="${1}"
+  fi
 else
   GIT_BASE_DIR=~/git
 fi
