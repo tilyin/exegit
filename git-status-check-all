@@ -1,13 +1,30 @@
 #!/usr/bin/env bash
 CURRENT=$(pwd)
-echo
-echo "Checking git status for all repositories under ~/git"
-echo "-----------------------------------------------------"
-echo && echo
 
-for GIT in $(find -H ~/git -type d -name '.git' -ls | awk '{ print $NF }'); do
-  DIR="${GIT%\/.git}"
-  cd ${DIR}
+echo "Use: git-status-check-all <git-base-directory>"
+echo
+
+if [[ $# -gt 0 ]] && [[ -d ${1} ]]; then
+  GIT_BASE_DIR="${1}"
+else
+  GIT_BASE_DIR=~/git
+fi
+
+echo "GIT_BASE_DIR: ${GIT_BASE_DIR}"
+cd ${GIT_BASE_DIR}
+
+echo
+echo "Checking git status for all repositories under ${GIT_BASE_DIR}"
+echo "-----------------------------------------------------"
+echo
+
+echo "Preparing repository list..."
+DIR_LIST=$(sudo find -H ./ -type d -name '.git' -ls | awk '!/dsm\//{ print $NF }' | awk -F'/.git' '{ print $1 }' | sort -u)
+DIR_LIST="${DIR_LIST} ${TLDR_DIR}"
+echo
+
+for DIR in ${DIR_LIST}; do
+  cd ${GIT_BASE_DIR}/${DIR}
   echo -e "\033[01;34m$(pwd)\033[00m"
   echo -e "\033[00;32m--------------------------------------------------------------------------------\033[00m"
 
@@ -18,6 +35,7 @@ for GIT in $(find -H ~/git -type d -name '.git' -ls | awk '{ print $NF }'); do
   echo -e "\033[00;32m________________________________________________________________________________\033[00m"
   echo "  "
   echo "  "
+  cd ${GIT_BASE_DIR}
 done
 
-cd $CURRENT
+cd ${CURRENT}
