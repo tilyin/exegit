@@ -14,18 +14,14 @@ else
   GIT_BASE_DIR=~/git
 fi
 
-echo "GIT_BASE_DIR: ${GIT_BASE_DIR}"
-cd ${GIT_BASE_DIR}
-
 echo
 echo "Checking git status for all repositories under ${GIT_BASE_DIR}"
 echo "-----------------------------------------------------"
 echo
 
 echo "Preparing repository list..."
-DIR_LIST=$(sudo find -H ./ -type d -name '.git' -ls | awk '!/dsm\//{ print $NF }' | awk -F'/.git' '{ print $1 }' | sort -u)
-DIR_LIST="${DIR_LIST} ${TLDR_DIR}"
-echo
+DIR_LIST=$(cd ${GIT_BASE_DIR} && sudo find -H ./ -path "~/dsm" -prune -o -type d -name '.git' -print | awk -F'/.git' '{ print $1 }' | sort -u)
+echo && echo
 
 for DIR in ${DIR_LIST}; do
   cd ${GIT_BASE_DIR}/${DIR}
@@ -39,7 +35,6 @@ for DIR in ${DIR_LIST}; do
   echo -e "\033[00;32m________________________________________________________________________________\033[00m"
   echo "  "
   echo "  "
-  cd ${GIT_BASE_DIR}
 done
 
 cd ${CURRENT}
