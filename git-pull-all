@@ -14,7 +14,11 @@ else
   GIT_BASE_DIR=~/git
 fi
 
+# log output to ~/timestamp-git-pull-all.log and print on Display
+exec > >(tee ~/timestamp-git-pull-all.log) 2>&1
+
 echo
+date
 echo "Pulling all the Git repositories under ${GIT_BASE_DIR}"
 echo "-----------------------------------------------------"
 echo
@@ -46,4 +50,3 @@ for DIR in $DIR_LIST; do
 done
 
 cd $current_dir
-echo $(date) | tee ~/timestamp-git-pull-all.log
