@@ -24,7 +24,7 @@ echo "-----------------------------------------------------"
 echo
 
 echo "Preparing repository list..."
-DIR_LIST=$(cd ${GIT_BASE_DIR} && sudo find -H ./ -path "~/dsm" -prune -o -type d -name '.git' -print | awk -F'/.git' '{ print $1 }' | sort -u)
+DIR_LIST=$(cd ${GIT_BASE_DIR} && sudo find -H ./ -path ./dsm -prune -o -type d -name '.git' -print | awk -F'/.git' '{ print $1 }' | sort -u)
 echo && echo
 
 for DIR in $DIR_LIST; do
@@ -46,7 +46,7 @@ for DIR in $DIR_LIST; do
   fi
 
   echo -e "\033[00;32m_______________________________________________________________________________\033[00m"
-  echo && echo  
+  echo && echo
 done
 
 cd $current_dir
