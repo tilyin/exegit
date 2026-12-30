@@ -47,7 +47,7 @@ elif [[ -n "$(git config --get remote.origin.url)" ]]; then
   ssh -p ${GIT_PORT} ${GIT_USER}@${GIT_HOST} 'bash -s' <<EOF
   if [ -r "${GIT_PATH}/config" ] && [ -s "${GIT_PATH}/config" ]; then
     CHECK_REMOTE_URL="\$(sed -n '/\[remote \"origin\"\]/,/url = / p' "${GIT_PATH}/config" 2>&1 | awk '/url = / { print  }')"
-    echo "Sed REMOTE_URL: \$CHECK_REMOTE_URL"
+    echo "Repository remote URL: \$CHECK_REMOTE_URL"
     echo "Exit code: \$?"
 
     if [[ -n "\${CHECK_REMOTE_URL}" ]]; then
